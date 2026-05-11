@@ -52,7 +52,12 @@ async def signup(user_data: UserCreate):
             "user_id": response.user.id
         }
     except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        print(f"Signup error: {str(e)}")
+        # Provide a more helpful message if it's a known Supabase error
+        detail = str(e)
+        if "Database error saving new user" in detail:
+            detail = "Database error during signup. This usually happens if a Supabase Trigger (like a profile creator) is failing. Please check your Supabase logs."
+        raise HTTPException(status_code=400, detail=detail)
 
 @router.post("/login", response_model=Token)
 async def login(user_data: UserLogin):

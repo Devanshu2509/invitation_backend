@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from api.events import router as events_router
 from api.auth import router as auth_router
+from api.admin import router as admin_router
 
 app = FastAPI(title="SaaS Headless Event Experience Builder API")
 
@@ -28,3 +29,4 @@ def health_check():
 # Include the API routers
 app.include_router(events_router, prefix="/api/events", tags=["Events"])
 app.include_router(auth_router, prefix="/api", tags=["Auth"])
+app.include_router(admin_router, prefix="/api", tags=["Admin"])
