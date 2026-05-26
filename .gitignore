@@ -43,3 +43,4 @@ Thumbs.db
 # SQLite databases (optional)
 *.sqlite3
 *.db
+api/__pycache__/

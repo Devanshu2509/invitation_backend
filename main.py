@@ -27,6 +27,8 @@ def health_check():
     }
 
 # Include the API routers
-app.include_router(events_router, prefix="/api/events", tags=["Events"])
-app.include_router(auth_router, prefix="/api", tags=["Auth"])
-app.include_router(admin_router, prefix="/api", tags=["Admin"])
+app.include_router(events_router, prefix="/api/events")
+app.include_router(auth_router, prefix="/api")
+app.include_router(admin_router, prefix="/api")
+
+app.include_router(events_router, prefix="/api/events")

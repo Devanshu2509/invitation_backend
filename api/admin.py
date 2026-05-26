@@ -4,7 +4,7 @@ from models.schemas import EventResponse
 from core.database import supabase
 from api.auth import get_current_user
 
-router = APIRouter(prefix="/admin", tags=["admin"])
+router = APIRouter(prefix="/admin", tags=["Admin"])
 
 def check_admin_access(current_user = Depends(get_current_user)):
     # Safely get metadata and email
