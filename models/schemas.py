@@ -29,4 +29,5 @@ class EventResponse(BaseModel):
     slug: str
     event_type: str
     config: DynamicEventConfig
+    is_active: bool = True
     created_at: str

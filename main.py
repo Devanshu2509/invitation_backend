@@ -30,5 +30,3 @@ def health_check():
 app.include_router(events_router, prefix="/api/events")
 app.include_router(auth_router, prefix="/api")
 app.include_router(admin_router, prefix="/api")
-
-app.include_router(events_router, prefix="/api/events")
